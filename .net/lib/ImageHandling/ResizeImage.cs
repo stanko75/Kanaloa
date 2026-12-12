@@ -43,12 +43,7 @@ public class ResizeImage : ICommandHandler<ResizeImageCommand>
         int newWidth = Math.Max(1, Convert.ToInt32(originalWidth * ratio));
         int newHeight = Math.Max(1, Convert.ToInt32(originalHeight * ratio));
 
-        int posX = Convert.ToInt32((command.CanvasWidth - newWidth) / 2.0);
-        int posY = Convert.ToInt32((command.CanvasHeight - newHeight) / 2.0);
-
-        using var thumbnail = new SKBitmap(
-            command.CanvasWidth,
-            command.CanvasHeight);
+        using var thumbnail = new SKBitmap(newWidth, newHeight);
 
         using (var canvas = new SKCanvas(thumbnail))
         {
@@ -60,39 +55,39 @@ public class ResizeImage : ICommandHandler<ResizeImageCommand>
             switch (orientation)
             {
                 case SKEncodedOrigin.TopRight:
-                    canvas.Translate(command.CanvasWidth, 0);
+                    canvas.Translate(newWidth, 0);
                     canvas.Scale(-1, 1);
                     break;
 
                 case SKEncodedOrigin.BottomRight:
-                    canvas.Translate(command.CanvasWidth, command.CanvasHeight);
+                    canvas.Translate(newWidth, newHeight);
                     canvas.RotateDegrees(180);
                     break;
 
                 case SKEncodedOrigin.BottomLeft:
-                    canvas.Translate(0, command.CanvasHeight);
+                    canvas.Translate(0, newHeight);
                     canvas.Scale(1, -1);
                     break;
 
                 case SKEncodedOrigin.LeftTop:
-                    canvas.Translate(0, command.CanvasHeight);
+                    canvas.Translate(0, newHeight);
                     canvas.RotateDegrees(-90);
                     canvas.Scale(-1, 1);
                     break;
 
                 case SKEncodedOrigin.RightTop:
-                    canvas.Translate(command.CanvasWidth, 0);
+                    canvas.Translate(newWidth, 0);
                     canvas.RotateDegrees(90);
                     break;
 
                 case SKEncodedOrigin.RightBottom:
-                    canvas.Translate(command.CanvasWidth, 0);
+                    canvas.Translate(newWidth, 0);
                     canvas.RotateDegrees(90);
                     canvas.Scale(-1, 1);
                     break;
 
                 case SKEncodedOrigin.LeftBottom:
-                    canvas.Translate(0, command.CanvasHeight);
+                    canvas.Translate(0, newHeight);
                     canvas.RotateDegrees(-90);
                     break;
             }
@@ -110,11 +105,7 @@ public class ResizeImage : ICommandHandler<ResizeImageCommand>
             int drawWidth = swapDimensions ? newHeight : newWidth;
             int drawHeight = swapDimensions ? newWidth : newHeight;
 
-            var destination = new SKRect(
-                posX,
-                posY,
-                posX + drawWidth,
-                posY + drawHeight);
+            var destination = new SKRect(0, 0, drawWidth, drawHeight);
 
             canvas.DrawBitmap(original, source, destination, paint);
 
