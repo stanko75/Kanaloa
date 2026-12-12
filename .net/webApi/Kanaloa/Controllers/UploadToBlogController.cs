@@ -200,7 +200,7 @@ public class UploadToBlogController(
                 destination,
                 Path.GetFileName(file));
 
-            Trace.WriteLine($"Copying file: {destinationFile}");
+            Trace.WriteLine($"Copying file from : {file} to : {destinationFile}");
 
             System.IO.File.Copy(file, destinationFile, overwrite: true);
         }
