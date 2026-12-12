@@ -5,7 +5,11 @@ plugins {
 
 android {
     namespace = "com.milosev.kanaloa"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "com.milosev.kanaloa"
