@@ -8,7 +8,8 @@
             map = new google.maps.Map(document.getElementById('map-canvas'), {
                 center: { lat: 34.397, lng: 150.644 },
                 scrollwheel: true,
-                zoom: 2
+                zoom: 2,
+                mapId: "DEMO_MAP_ID"
             });
 
             map.data.loadGeoJson("/*geospatialDataFileName*/.geojson", null, function (features) {
@@ -40,6 +41,9 @@
             });
 
             ns.map = map;
+
+            ns.loadPics();
+            ns.loadThumbs();
         }
         catch (e) {
             console.error("Google Maps initialization failed:", e);
