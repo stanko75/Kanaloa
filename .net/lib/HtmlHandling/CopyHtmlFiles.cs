@@ -60,11 +60,13 @@ public class CopyHtmlFiles: ICommandHandler<CopyHtmlFilesCommand>
             throw new DirectoryNotFoundException($"The folder {Path.GetFullPath(htmlTemplateFolderWithRelativePath)} does not exist!");
         }
 
+        /*
         if (!File.Exists(geospatialDataFileName))
         {
             throw new FileNotFoundException(
                 $"The file {geospatialDataFileName} does not exist. Absolute path: {Path.GetFullPath(geospatialDataFileName)}");
         }
+        */
 
         if (Directory.Exists(prepareForUploadFolder))
         {

@@ -17,24 +17,26 @@ public class DeleteFirstAndLastGeoJsonPointsHandler: ICommandHandler<DeleteFirst
             throw new ArgumentOutOfRangeException(nameof(command.DeleteLastGeoJsonPoints));
 
         string fullFileName = Path.Join(command.Folder, command.GeoJsonFileName);
-        if (!File.Exists(fullFileName))
-            throw new FileNotFoundException($"File {Path.GetFullPath(fullFileName)} not found!");
+        if (File.Exists(fullFileName))
+        {
+            JsonNode? root = JsonNode.Parse(File.ReadAllText(fullFileName));
+            JsonArray coordinates = root?["features"]?[0]?["geometry"]?["coordinates"]?.AsArray()
+                                    ?? throw new JsonException(
+                                        "The GeoJSON file does not contain a LineString coordinates array.");
 
-        JsonNode? root = JsonNode.Parse(File.ReadAllText(fullFileName));
-        JsonArray coordinates = root?["features"]?[0]?["geometry"]?["coordinates"]?.AsArray()
-            ?? throw new JsonException("The GeoJSON file does not contain a LineString coordinates array.");
+            int pointsToRemove = command.DeleteFirstGeoJsonPoints + command.DeleteLastGeoJsonPoints;
+            if (pointsToRemove > coordinates.Count)
+                throw new ArgumentOutOfRangeException(nameof(command),
+                    "The number of points to delete exceeds the number of points in the GeoJSON file.");
 
-        int pointsToRemove = command.DeleteFirstGeoJsonPoints + command.DeleteLastGeoJsonPoints;
-        if (pointsToRemove > coordinates.Count)
-            throw new ArgumentOutOfRangeException(nameof(command), "The number of points to delete exceeds the number of points in the GeoJSON file.");
+            coordinates.RemoveRange(0, command.DeleteFirstGeoJsonPoints);
+            coordinates.RemoveRange(
+                coordinates.Count - command.DeleteLastGeoJsonPoints,
+                command.DeleteLastGeoJsonPoints);
 
-        coordinates.RemoveRange(0, command.DeleteFirstGeoJsonPoints);
-        coordinates.RemoveRange(
-            coordinates.Count - command.DeleteLastGeoJsonPoints,
-            command.DeleteLastGeoJsonPoints);
-
-        File.WriteAllText(
-            fullFileName,
-            root.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
+            File.WriteAllText(
+                fullFileName,
+                root.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
+        }
     }
 }
