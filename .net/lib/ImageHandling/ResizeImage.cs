@@ -98,16 +98,16 @@ public class ResizeImage : ICommandHandler<ResizeImageCommand>
                 IsAntialias = true
             };
 
-            var source = new SKRect(
-                0, 0, original.Width, original.Height);
-
             // Zielabmessungen vor der Orientierungstransformation
             int drawWidth = swapDimensions ? newHeight : newWidth;
             int drawHeight = swapDimensions ? newWidth : newHeight;
 
             var destination = new SKRect(0, 0, drawWidth, drawHeight);
 
-            canvas.DrawBitmap(original, source, destination, paint);
+            // Mipmaps sorgen beim starken Verkleinern für saubere Qualität
+            var sampling = new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear);
+            using var originalImage = SKImage.FromBitmap(original);
+            canvas.DrawImage(originalImage, destination, sampling, paint);
 
             canvas.Restore();
             canvas.Flush();
