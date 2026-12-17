@@ -38,7 +38,7 @@ class FetchLiveLocation(
         marker: Marker?,
         googleMap: GoogleMap,
         latLng: LatLng
-    ): Marker {
+    ): Marker? {
         val updatedMarker = marker ?: googleMap.addMarker(
             MarkerOptions()
                 .position(latLng)
@@ -47,9 +47,9 @@ class FetchLiveLocation(
 
         updatedMarker?.position = latLng
         updatedMarker?.title = "Updated at ${System.currentTimeMillis() / 1000}"
-        googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f))
+        googleMap.animateCamera(CameraUpdateFactory.newLatLng(latLng))
 
-        return updatedMarker!!
+        return updatedMarker
     }
 
     private fun downloadLiveLocation(fullUrl: String, googleMap: GoogleMap) {

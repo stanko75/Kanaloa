@@ -27,8 +27,6 @@ import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.MapView
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.Marker
-import com.google.android.gms.maps.model.MarkerOptions
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.milosev.kanaloa.Config
 import com.milosev.kanaloa.R
@@ -112,8 +110,6 @@ class HomeFragment : Fragment(), OnMapReadyCallback {
         }
     }
 
-    private var marker: Marker? = null
-
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -193,11 +189,6 @@ class HomeFragment : Fragment(), OnMapReadyCallback {
 
         // Initialize map settings and move the camera to a default location
         val defaultLocation = LatLng(37.3489817, -122.0661283)
-        marker = googleMap.addMarker(
-            MarkerOptions()
-                .position(defaultLocation)
-                .title("Live Marker")
-        )
         googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(defaultLocation, 15f))
 
         startLiveUpdaterIfNeeded()
@@ -268,7 +259,6 @@ class HomeFragment : Fragment(), OnMapReadyCallback {
                 updateJob = null
             }
 
-            liveUpdater.marker = marker
             updateJob =
                 liveUpdater.start(googleMap, context, logViewModelLogger, geoJsonUrl, webHost)
         }

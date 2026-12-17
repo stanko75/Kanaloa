@@ -2,7 +2,6 @@ package com.milosev.kanaloa.ui.home
 
 import android.content.Context
 import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.model.Marker
 import com.milosev.kanaloa.Config
 import com.milosev.kanaloa.SharedPreferencesGlobal
 import com.milosev.kanaloa.logger.LogEntry
@@ -21,8 +20,6 @@ import kotlinx.coroutines.launch
 class LiveLocationUpdater(
     private val fetchLiveLocation: IFetchLiveLocation, private val loadGeoJsonFromUrl: ILoadGeoJson
 ) {
-    var marker: Marker? = null
-
     fun start(
         googleMap: GoogleMap,
         context: Context?,
