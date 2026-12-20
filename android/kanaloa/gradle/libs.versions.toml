@@ -19,7 +19,7 @@ navigationUiKtx = "2.10.2"
 okhttp = "5.5.1"
 playServicesLocation = "21.4.0"
 retrofit = "3.0.0"
-activity = "1.13.0"
+activity = "1.13.1"
 
 [libraries]
 android-maps-utils = { module = "com.google.maps.android:android-maps-utils", version.ref = "androidMapsUtils" }
