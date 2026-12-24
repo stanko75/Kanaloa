@@ -41,6 +41,8 @@ public class CreateGeoJson: ICommandHandlerAsync<UpdateGeospatialDataIfExistsOrC
             WriteIndented = true
         });
 
-        await File.WriteAllTextAsync(command.GeospatialDataFileName, json);
+        string tempFile = command.GeospatialDataFileName + ".tmp";
+        await File.WriteAllTextAsync(tempFile, json);
+        File.Move(tempFile, command.GeospatialDataFileName, true);
     }
 }

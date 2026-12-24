@@ -16,13 +16,27 @@ public class UpdateGeospatialDataIfExistsOrCreateNewIfNot(
         if (string.IsNullOrWhiteSpace(command.Coordinates))
             throw new Exception("Coordinates cannot be empty!");
 
-        if (File.Exists(command.GeospatialDataFileName))
+        // Serialize concurrent requests per file: otherwise parallel read-modify-write
+        // (or exists-check followed by create) corrupts or loses data.
+        var fileLock = FileLocks.GetOrAdd(Path.GetFullPath(command.GeospatialDataFileName), _ => new SemaphoreSlim(1, 1));
+        await fileLock.WaitAsync();
+        try
         {
-            await updateGeospatialData.Execute(command);
+            if (File.Exists(command.GeospatialDataFileName))
+            {
+                await updateGeospatialData.Execute(command);
+            }
+            else
+            {
+                await createGeospatialData.Execute(command);
+            }
         }
-        else
+        finally
         {
-            await createGeospatialData.Execute(command);
+            fileLock.Release();
         }
     }
+
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, SemaphoreSlim> FileLocks =
+        new(StringComparer.OrdinalIgnoreCase);
 }

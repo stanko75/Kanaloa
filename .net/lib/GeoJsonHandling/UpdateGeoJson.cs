@@ -21,6 +21,8 @@ public class UpdateGeoJson: ICommandHandlerAsync<UpdateGeospatialDataIfExistsOrC
         coordinates.Add(newCoordinate);
 
         string updatedJson = geoJson.ToJsonString(new JsonSerializerOptions { WriteIndented = true });
-        await File.WriteAllTextAsync(command.GeospatialDataFileName, updatedJson);
+        string tempFile = command.GeospatialDataFileName + ".tmp";
+        await File.WriteAllTextAsync(tempFile, updatedJson);
+        File.Move(tempFile, command.GeospatialDataFileName, true);
     }
 }
