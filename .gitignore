@@ -91,3 +91,4 @@ php/kanaloaUploadConfig.php
 /.net/publish
 /.net/publishRemote
 .net/publishRemote.config.json
+/.net/webApi/Kanaloa/publish

@@ -1,0 +1,18 @@
+<Solution>
+  <Project Path="Common/Common.csproj" />
+  <Project Path="FileHandling.Test/FileHandling.Test.csproj" />
+  <Project Path="FileHandling/FileHandling.csproj" />
+  <Project Path="FtpHandling/FtpHandling.csproj" />
+  <Project Path="GeoJsonHandling.Test/GeoJsonHandling.Test.csproj" />
+  <Project Path="GeoJsonHandling/GeoJsonHandling.csproj" />
+  <Project Path="GeospatialData.Test/GeospatialData.Test.csproj" />
+  <Project Path="GeospatialData/GeospatialData.csproj" />
+  <Project Path="HtmlHandling.Test/HtmlHandling.Test.csproj" />
+  <Project Path="HtmlHandling/HtmlHandling.csproj" />
+  <Project Path="ImageHandling.Test/ImageHandling.Test.csproj" />
+  <Project Path="ImageHandling/ImageHandling.csproj" />
+  <Project Path="KmlHandling.Test/KmlHandling.Test.csproj" />
+  <Project Path="KmlHandling/KmlHandling.csproj" />
+  <Project Path="PostToJoomla/PostToJoomla.csproj" />
+  <Project Path="UploadWithPhpScriptHandling/UploadWithPhpScriptHandling.csproj" />
+</Solution>

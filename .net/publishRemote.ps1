@@ -5,8 +5,8 @@ $ErrorActionPreference = "Stop"
 $configFile = Join-Path $PSScriptRoot "publishRemote.config.json"
 
 $settings = [ordered]@{
-    librarySolution = "Path to library solution (.sln, built first)"
-    appSolution   = "Path to application solution (.sln, built second)"
+    librarySolution = "Path to library solution (.slnx, built first)"
+    appSolution   = "Path to application solution (.slnx, built second)"
     project       = "Path to .csproj"
     publishFolder = "Local publish folder"
     server        = "Server address"
@@ -72,11 +72,10 @@ foreach ($solution in @($librarySolution, $appSolution)) {
 }
 
 # 2. Publish
-Write-Host "Publishing .NET 10 application..."
+Write-Host "Publishing application..."
 
 dotnet publish $project `
     -c Release `
-    -f net10.0 `
     -r linux-x64 `
     --self-contained false `
     -o $publishFolder
