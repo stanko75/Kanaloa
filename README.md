@@ -55,7 +55,7 @@ In \Kanaloa\html\templateForBlog index.html should be added, and it looks like:
     <script defer type="text/javascript" src="script/map.js"></script>
     <script defer type="text/javascript" src="script/pics2maps.js"></script>
     <script defer type="text/javascript" src="script/thumbnails.js"></script>
-    <script defer type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=myGoogleMapsKey&callback=window.milosev.initMap"></script>
+    <script defer type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=myGoogleMapsKey&loading=async&libraries=marker&callback=window.milosev.initMap"></script>
 
 </head>
 
